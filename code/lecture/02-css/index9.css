@@ -1,0 +1,44 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* 모든 요소의 기본 여백과 안쪽 여백을 제거하는 스타일 */
+/* = 브라우저 초기화 / CSS 리셋 / 이라고 함. */
+
+/* 
+    overflow
+    - 컨텐츠가 너무 크거나 / 길어서 크기보다 넘치게 된다면?
+
+    - visible(default) : 벗어난 부분 표시
+    - hidden : 벗어난 부분 숨김
+    - scroll : 스크롤 생성.
+    - auto : 넘친다면 스크롤, 안넘치면 스크롤 X
+*/
+
+/* overflow-x : 수평 방향으로 넘칠 때 처리 */
+/* overflow-y : 수직 방향으로 넘칠 때 처리 */
+
+.box {
+  width: 500px;
+  height: 200px;
+  background-color: skyblue;
+
+  /* overflow: visible; */
+  /* overflow: hidden; */
+  /* overflow: scroll; */
+  /* overflow: auto; */
+
+  /* overflow-y: visible; */
+  /* overflow-y: hidden; */
+  /* overflow-x: hidden; */
+  /* overflow-x: scroll; */
+}
+
+/* 텍스트의 공백과 줄바꿈(개행)을 처리하는 방식 제어하는 CSS 속성 */
+.no-wrap {
+  /* white-space: nowrap; */
+}
+
+/* white-space: normal(defalut); */
+/* - 개행 */
