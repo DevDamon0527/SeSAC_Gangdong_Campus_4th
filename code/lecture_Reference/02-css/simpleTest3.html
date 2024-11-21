@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Position Example</title>
+    <style>
+      /* 컨테이너 스타일 */
+      .container {
+        width: 500px;
+        height: 500px;
+        border: 2px solid black;
+        position: relative;
+        margin: 50px auto;
+      }
+
+      /* 아이템 공통 스타일 */
+      .item {
+        width: 100px;
+        height: 100px;
+        position: absolute;
+      }
+
+      /* 아이템 1 */
+      .item1 {
+        background-color: lightblue;
+        z-index: 3;
+      }
+
+      /* 아이템 2 */
+      .item2 {
+        background-color: lightgreen;
+        top: 30px;
+        left: 30px;
+        z-index: 1;
+      }
+
+      /* 아이템 3 */
+      .item3 {
+        background-color: lightcoral;
+        top: 60px;
+        left: 60px;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="item item1">Item 1</div>
+      <div class="item item2">Item 2</div>
+      <div class="item item3">Item 3</div>
+    </div>
+  </body>
+</html>
