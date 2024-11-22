@@ -35,7 +35,7 @@ div {
 
 /* 
     absolute : 절대 위치
-        - 누구를 기준? : position 속성을 갖는 제일 가까운 조상 기준.
+        - 누구를 기준? : position 속성을 갖는 제일 가까운 부모 기준.
         -> position 속성을 갖는 조상이 없다면? body 기준
         -> "특정 요소"를 기준 삼아서 top, bottom, left, right 씩 움직이겠다.
         - 배치가 바뀌면 기존 자리가 없어진다.

@@ -57,6 +57,9 @@ img:hover {
             - rotateX() : x 축을 기준으로 회전.
             - rotateY() : y 축을 기준으로 회전.
             - rotate() : 시계방향으로 회전 (deg > 0)
+            
+            - 뒷면 안보이게
+            *backface-visibility: hidden;
         */
 
   /* transform: rotateX(45deg); */
@@ -77,11 +80,21 @@ img:hover {
   /* transform: translate(-50px, -50px); */
 
   /* 
+    - (하지말자...)
+    #5. perspective()
+      - 3D 공간에서 요소와 관측 점과의 거리, 즉 원근감을 지정하는 속성.
+      - 값이 작을수록 가깝게 보이고, 멀수록 멀게 보인다.
+  */
+  /* transform: perspective(1) rotateX(35deg) rotateY(60deg); */
+
+  /* 
         transition 속성
         - CSS 요소의 속성값이 변화 할 때 일정 시간동안 부드럽게 변화가 일어나도록 설정
         - transform 속성과 함께 자주 쓰인다.
     */
-  transform: scale(1.2);
-  transition: transform 1s;
+  /* transform: scale(1.2); */
+  /* transition: transform 1s; */
   /* 이미지가 변화 할 때 1초 동안 부드럽게 변환됨. */
+  /* transform: rotateY(180deg); */
+  /* transform: perspective(30px); */
 }
