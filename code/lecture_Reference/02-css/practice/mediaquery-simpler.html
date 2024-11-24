@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>미디어 쿼리 실습</title>
+        <style>
+            /* 기본 스타일 */
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                background-color: white;
+            }
+
+            p {
+                font-size: 20px;
+                color: green;
+                text-align: center;
+                margin: 20px;
+            }
+
+            /* 화면 넓이 500px 이상 */
+            @media (min-width: 500px) {
+                body {
+                    background-color: skyblue; /* 배경색 하늘색 */
+                }
+            }
+
+            /* 화면 넓이 300px 이하 */
+            @media (max-width: 300px) {
+                body {
+                    background-color: orange; /* 배경색 오렌지 */
+                }
+            }
+
+            /* 화면 높이 300px 이하 */
+            @media (max-height: 300px) {
+                p {
+                    font-family: 'Courier New', monospace; /* 폰트 변경 */
+                }
+            }
+
+            /* 화면 높이 500px 이상 */
+            @media (min-height: 500px) {
+                p {
+                    background-color: green; /* 배경색 초록색 */
+                    color: white;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <p>미디어 쿼리 실습</p>
+    </body>
+</html>
