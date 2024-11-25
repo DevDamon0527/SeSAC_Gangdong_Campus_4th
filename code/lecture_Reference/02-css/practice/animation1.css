@@ -34,8 +34,3 @@
 }
 /* vw, vh : viewPort 단위. */
 
-.div1 {
-    width: 50vw;
-    height: calc();
-    background-color: red;
-}
