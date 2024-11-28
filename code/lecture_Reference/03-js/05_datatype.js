@@ -188,6 +188,8 @@ console.log(typeof cat); // object
 // 9. 형변환
 
 // 성적 평균 구하는 프로그램 만들기.
+// prompt() : JS에서 사용자로부터 입력을 받을 때 사용하는 브라우저 내장 함수.
+
 // let mathScore = prompt('수학점수 입력');
 // console.log("mathScore > ",mathScore, typeof mathScore);
 // let engScore = prompt('영어점수 입력')

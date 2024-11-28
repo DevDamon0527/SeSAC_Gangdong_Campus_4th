@@ -1,6 +1,13 @@
 // 조건문
+/*
+    어떤 조건에 따라 논리 구조를 나눔.
+    각 조건을 '분기' 라고도 함.
+    조건에 따라 서로 다른 문장을 실행함.
+*/
+// 1. if문
+// if(조건식) { 조건식이 참이라면 문장을 실행 }
 
-// if문
+// #1. 단일 if문 (if 1개)
 if (5 > 3) {
     console.log('얍!');
 }
@@ -13,6 +20,7 @@ if (5 > 3) {
 // let number2 = prompt('숫자를 입력해주세요!')
 // number2 = Number(number2)
 
+// #2. if ~ else 문
 /*
 if (number > 10) {
     console.log('입력한 수는 10보다 크다!');
@@ -20,6 +28,7 @@ if (number > 10) {
     console.log('입력한 수는 10보다 작거나 같다!');
 }
 
+// #3. if ~ "else if" ~ else 문
 if (number > 10) {
     console.log('입력한 수는 10보다 크다!');
 } else if (number === 10) {
@@ -27,6 +36,10 @@ if (number > 10) {
 } else {
     console.log('입력한 수는 10보다 작다!');
 }
+
+// #4. if ~ "else if" * n ~ else 문
+// else는 한번만 사용 가능.
+// else if는 여러개 사용 가능
 
 if (number > 100 || number < 0) {
     console.log('입력값이 잘못되었습니다. 숫자의 범위는 0 ~ 100');
@@ -42,7 +55,8 @@ if (number > 100 || number < 0) {
     console.log('F');
 }
 */
-// 중첩 if문
+
+// #5. 중첩 if문
 let userId = 'user01';
 let userPw = '1234';
 
@@ -54,8 +68,10 @@ function loginUser() {
 
 // Q) userId와 inputId가 같다면?
 // - userPw와 inputPw 를 비교
+
 // Q) inputId에 빈값이 입력이 됐다면?
 // - '아이디 입력 안함' 문구를 반환.
+
 // Q) 두 경우가 아니라면 (inputId가 틀렸을 때)
 // - '아이디 틀림' 문구 반환.
 
@@ -77,12 +93,16 @@ console.log(result);
 
 */
 // -----------------------------------------
-// switch문
+// 2. switch문
 // - 하나 이상의 case 문으로 구성.
-// - default가 필수는 아니지만, 사용하길 권장. // if문의 else 같은 존재.
-// - switch문 내의 모든 case가 매칭 되지 않을 때 실행.
-// - 여러개의 case 문을 묶을 수도 있다.
-// break: 조건을 빠져나갈때 사용하는 키워드
+// * default: switch문 내의 모든 case가 매칭 되지 않을 때 실행.
+//      - 필수는 아니지만, 사용하길 권장.
+//      - if문의 else 같은 존재.
+//      - switch 문의 마지막에 두는 것이 일반적!
+// * break: 조건을 빠져나갈때 사용하는 키워드
+//      - 실행을 중단하고, switch문 블록을 빠져나감
+//      - 생략하면, 다음 case들이 연달아 실행됨.
+//          - 여러개의 case 문을 묶을 수도 있다.
 
 let a = 3;
 switch (a) {
@@ -128,7 +148,7 @@ switch (parseInt(score / 10)) {
         break;
 }
 
-// 삼항 연산자
+// 3. 삼항 연산자
 // 조건식 ? A : B
 // 조건식이 참이면 'A' 거짓이면 'B'
 // if문을 간단하게!
@@ -158,7 +178,7 @@ let now2 = new Date().getHours(); // 9
 console.log(now);
 console.log(now2);
 
-// # 실습 답안.
+// # 실습 답안. (practice 폴더에 있음)
 // const now = new Date();
 // const hours = now.getHours();
 // const amOrPm = hours < 12 ? 'AM' : 'PM';
