@@ -4,7 +4,11 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <script defer src="./03_document.js"></script>
-        <!-- defer: 페이지가 로드된 후에 외부 스크립트를 실행 -->
+        <!-- defer: JS 파일이 페이지 로딩과 동시에 *비동기적으로 실행되도록 지시하는 역할. -->
+        <!-- - defer 속성을 사용하면 스크립트가 페이지의 **HTML 파싱이 끝날 때까지 실행되지 않음. 파싱이 끝난 후 비로소 실행됨. -->
+
+        <!-- * 비동기적 : 스크립트가 로드되는 동안 다른 작업들이 동시에 진행될 수 있다는 의미. -->
+        <!-- ** HTML 파싱(HTML Parsing) : 웹 브라우저가 HTML 문서를 읽고, 이를 DOM 트리로 변환하는 과정. -->
         <title>Document</title>
         <style>
             div {

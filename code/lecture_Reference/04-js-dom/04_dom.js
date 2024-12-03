@@ -16,14 +16,15 @@ console.log('innerHTML > ', div1);
 // # innerText 와 textContent
 // # 공통점
 // - 둘 모두 텍스트를 추가한다.
+
 // # 차이점
 // innerText = HTML 태그를 해석하지 X, 보여지는 텍스트만 그대로
 // textContent = HTML 태그를 포함하여 처리
 
-div1.innerText = '여기는 <b>두번째</b> 태그! ';
-console.log(div1);
-div1.textContent = '여기는 <b>세번째</b> 태그!';
-console.log(div1);
+// div1.innerText = '여기는 <b>두번째</b> 태그! ';
+// console.log('div1 >>>> ', div1);
+// div1.textContent = '여기는 <b>세번째</b> 태그!';
+// console.log('div1 >>>> ', div1);
 
 // 속성(attribute) 변경
 // setAttribute(속성명, 변경할 속성 값) => 속성 값을 "설정"
@@ -76,28 +77,31 @@ console.log(h1.classList.contains('add-h1'));
 h1.classList.toggle('add-h1');
 
 console.log('-------------------------');
+
 // 요소 찾기
 // 계층 구조 (형제, 자식, 부모, 조상, 자손)
 const friends = document.querySelector('#friends');
-const tigger = document.querySelector('#tigger');
+const hoon = document.querySelector('#hoon');
 
 // 1. 자식 요소
 console.log(friends.children); // 유사 배열, 자식 모두 선택
 console.log(friends.children[0]); // 인덱스 접근.
 
 // 2. 부모 요소
-console.log(tigger.parentNode);
-console.log(tigger.parentNode.parentNode);
+console.log(hoon.parentNode);
+console.log(hoon.parentNode.parentNode);
 
 // 3. 형제 요소
-console.log(tigger.previousElementSibling); // 이전
-console.log(tigger.nextElementSibling); // 다음
-console.log(tigger.nextElementSibling.nextElementSibling);
+console.log(hoon.previousElementSibling); // 이전
+console.log(hoon.nextElementSibling); // 다음
+console.log(hoon.nextElementSibling.nextElementSibling);
 
 // 새로운 요소 생성
 const container = document.querySelector('.container');
 const p = document.createElement('p'); // 요소 생성
+
 console.log(p); // js로 <p></p> 태그를 만듦.
+
 p.innerText = '새로 추가된 p 요소 입니다~;';
 p.style.fontWeight = 700;
 p.style.backgroundColor = 'red';
