@@ -139,6 +139,7 @@ const dog = {
     gender: 'M',
     info: 'cute',
 };
+console.log(dog[0]);
 
 console.log(dog.name);
 // console.log(dog['name']);

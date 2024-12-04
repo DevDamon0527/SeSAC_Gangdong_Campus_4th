@@ -52,13 +52,15 @@ const list = document.querySelectorAll('ul > li'); // 유사 배열
 
 // CSS 지정
 // # 1. style 속성
+// - DOM 요소의 인라인 스타일을 지정할 수 있도록 제공되는 속성.
 // style 속성을 이용해 css 지정 가능
 // style.XXX (xxx: camelCase)
 
-list[0].style.backgroundColor = 'purple';
+list[0].style.backgroundColor = 'purple'; // camelCase로 작성.
 list[0].style.fontSize = '20px';
 list[0].style.color = 'yellow';
 
+// 반복문 사용해서 적용 (list 배열에 포함된 모든 요소)
 for (let li of list) {
     li.style.backgroundColor = 'purple';
     li.style.fontSize = '20px';
@@ -78,7 +80,7 @@ h1.classList.toggle('add-h1');
 
 console.log('-------------------------');
 
-// 요소 찾기
+// #3. 요소 찾기
 // 계층 구조 (형제, 자식, 부모, 조상, 자손)
 const friends = document.querySelector('#friends');
 const hoon = document.querySelector('#hoon');
@@ -96,7 +98,7 @@ console.log(hoon.previousElementSibling); // 이전
 console.log(hoon.nextElementSibling); // 다음
 console.log(hoon.nextElementSibling.nextElementSibling);
 
-// 새로운 요소 생성
+// #4. 새로운 요소 생성
 const container = document.querySelector('.container');
 const p = document.createElement('p'); // 요소 생성
 
@@ -131,9 +133,18 @@ const li0 = document.createElement('li');
 li0.innerHTML = '<b>친구들을 소개합니다</b>';
 friends.prepend(li0);
 
-// 요소 삭제
-// x.remove(): x 요소 자체를 삭제
-// x.removeChild(y) : x의 자식요소인 y가 삭제
+// #5. 요소 삭제
+// x.remove()
+// -  x 요소 자체를 DOM트리에서 제거.
+// - 그 요소에 대한 참조도 끊어짐. - 메모리에서 제거
+
+// x.removeChild(y)
+// - x의 자식요소인 y가 삭제
+// - 부모 노드에서 자식 노드를 제거하는 메서드.
+// - 반드시 부모, 자식 관계가 있어야 동작.
+// - DOM 트리에서만 제거될 뿐, 해당 요소를 참조하는 변수가 남아 있으면 메모리에서 삭제되지 않음.
+// - 완전히 삭제하려면 참조를 끊어야함. (null) 로 설정.
+
 const firstLi = document.querySelector('li');
 console.log(firstLi); // 친구들을 소개합니다 li 태그
 
