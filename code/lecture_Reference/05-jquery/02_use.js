@@ -1,8 +1,8 @@
 // val() - value
 function getValue() {
     // js
-    //   const inputVal = document.querySelector('input').value;
-    //   alert(inputVal);
+    // const inputVal = document.querySelector('input').value;
+    // alert(inputVal);
 
     // jquery
     const value = $('input').val();
@@ -11,7 +11,7 @@ function getValue() {
 
 function setValue() {
     // js
-    //   document.querySelector('input').value = '하이하이~';
+    // document.querySelector('input').value = '하이하이~';
 
     // jquery
     $('input').val('안뇽안뇽~');
@@ -19,31 +19,36 @@ function setValue() {
 
 // css()
 function changeCssJS() {
-    const span = document.querySelector('span');
-    span.style = 'font-size: 20px; color: red';
+    // const span = document.querySelector('span');
+    // span.style.fontSize = '20px';
+    // span.style.color = 'red';
 }
 function changeCssJquery() {
     // case1
-    //   $('span').css('font-size', '40px');
-    //   $('span').css('color', 'blue');
+    $('span').css('font-size', '40px');
+    $('span').css('color', 'blue');
 
     // case2. css 여러 속성 한번에 적용
-    $('span').css({
-        fontSize: '40px', // 모든 span에 대해 폰트 크기 변경
-        color: 'blue', // 모든 span에 대해 폰트 색상 변경
-    });
+    // $('span').css({
+    //     fontSize: '40px', // 모든 span에 대해 폰트 크기 변경
+    //     color: 'blue', // 모든 span에 대해 폰트 색상 변경
+    // });
 }
 function getCssJquery() {
-    console.log(document.querySelector('span').style.color); // js
-    //   console.log($('span').css('color')); // jquery
+    // console.log(document.querySelector('span').style.color); // js
+    // 하지만, style 객체는 인라인 스타일에 설정된 값만 가져올 수 있음.
+    console.log($('span').css('color')); // jquery
+    // .css() 메서드는 브라우저에게 게산된 스타일 값을 반환
+    // 계산된 스타일을 반환하므로, 인라인 스타일뿐만 아니라 모든 적용된 스타일 정보를 가져올 수 있음.
+    // 반환 값은 대부분 RGB형식.
 }
 
 // attr()
 function changeAttrJS() {
     // 퀴즈: a 태그를 선택하고, href 속성 값을 naver 주소로 변경
     const a = document.querySelector('a');
-    //   a.setAttribute('href', 'https://www.naver.com');
-    a.href = 'https://www.naver.com';
+    //   a.setAttribute('href', 'https://www.naver.com');   // HTML 속성 값을 설정 하는 방법.
+    a.href = 'https://www.naver.com'; // DOM 요소의 속성에 직접 접근 하는 방법.
 }
 function changeAttrJquery() {
     $('a').attr('href', 'https://www.daum.net');
@@ -55,7 +60,7 @@ function changeTextJS() {
     const p = document.querySelector('.p-text');
     //   p.textContent = 'js로 텍스트 변경!!'
     p.innerText = 'js로 텍스트 변경!!';
-    //   p.innerHTML = 'js로 텍스트 변경!!';
+    // p.innerHTML = 'js로 텍스트 변경!!';
 }
 function changeTextJquery() {
     $('.p-text').text('jquery로 텍스트 변경~');
@@ -169,7 +174,8 @@ function emptyJquery() {
 // 요소 탐색하기
 function findParent() {
     // child2 클래스 갖는 요소의 부모 요소
-    console.log(document.querySelector('.child2').parentElement);
+    // console.log(document.querySelector('.child2').parentElement); // 부모 "요소"인 것만 가능 부모가 document면 null 값 출력
+    // console.log(document.querySelector('.child2').parentNode);  // 모든 부모 노드 가능 부모가 document면 #document 출력
     console.log($('.child2').parent());
 }
 
@@ -218,5 +224,5 @@ function hasClass() {
 function toggleClass() {
     // hi 아이디 갖는 요소 선택하여 "bg-pink" 클래스 토글 (있으면 삭제, 없으면 추가)
     //   document.querySelector('#hi').classList.toggle('bg-pink');
-    $('$hi').toggleClass('bg-pink');
+    $('#hi').toggleClass('bg-pink');
 }

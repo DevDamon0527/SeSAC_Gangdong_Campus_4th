@@ -1,7 +1,29 @@
 console.log(document); // js
 console.log($(document)); // jquery
 
-// 1. Load Event
+/**
+ * * jQuery 이벤트 메소드 기본 구조
+ *
+ * $(선택자).이벤트메소드(핸들러);
+ *
+ * 선택자 : 이벤트 바인딩할 대상 요소 선택
+ * 이벤트메소드 : 실행될 이벤트 종류를 지정
+ * 핸들러 : 이벤트가 발생했을 때 실행될 함수
+ */
+
+/**
+ * * .on() 메소드 기본 구조
+ *
+ * $(선택자).on(이벤트, 자식선택자, 핸들러)
+ *
+ * 이벤트 : 이벤트 종류
+ * 자식선택자(옵션) : 이벤트를 위임할 자식 요소  --> 동적으로 생성된 요소에 적용.
+ * 핸들러 :     "
+ *
+ * - 하나의 메소드로 모든 이벤트를 처리할 수 있다.
+ */
+
+// #1. Load Event
 // in js
 document.addEventListener('DOMContentLoaded', function () {
     console.log('문서의 dom 트리가 완성되면 실행되는 이벤트~');
@@ -15,18 +37,31 @@ $(document).ready(function () {
 $(function () {
     console.log('안녕?');
 });
+//(참고)
+// $(document).ready()
+// - jQuery에서 제공하는 문서 준비 이벤트
+// - 브라우저가 DOM 트리를 모두 생성한 후에 실행.
+// - 즉, DOM이 준비되었을 때 JS 코드가 실행되도록 보장.
 
-// 2. Mouse Event
+// $(function() {...})
+// - $(document).ready()의 단축 표현.
+
+// #2. Mouse Event
 // click in jquery
 $('.p-msg').click(function () {
     $('.p-msg').css('color', 'red');
 });
 
-// $('.num').click(function () {
-//   //   $('.num').css('color', 'blue');
-//   $(this).css('color', 'blue');
-//   // $(this): 자기 자신 = 이벤트가 적용된 요소
-// });
+$('.num').click(function () {
+    //   $('.num').css('color', 'blue');
+    $(this).css('color', 'blue');
+    // $(this): 자기 자신 = 이벤트가 적용된 요소
+});
+
+// (참고)
+// * this 키워드
+// - 이벤트가 발생한 DOM 요소를 가르킴.
+// - jQuery 메소드를 사용하려면 $(this)로 변환해야 함.
 
 // $('.num').on('click', function () {
 //   $(this).css('color', 'blue');
@@ -44,26 +79,29 @@ for (let num of nums) {
 }
 
 // mouseover(): 요소에 마우스를 올렸을 때
+// - 기본 버전
 // $('.numbers').mouseover(function () {
-//   $(this).css('background-color', 'skyblue');
-//   $(this).append('<div>handler for .on() called!!</div>');
+//     $(this).css('background-color', 'skyblue');
+//     $(this).append('<div>handler for .on() called!!</div>');
 // });
 
+// - .on 버전
 // $('.numbers').on('mouseover', function () {
-//   $(this).css('background-color', 'skyblue');
-//   $(this).append('<div>handler for .on() called!!</div>');
+//     $(this).css('background-color', 'skyblue');
+//     $(this).append('<div>handler for .on() called!!</div>');
 // });
 
 // hover(): 마우스 올리고/땠을 때
 // mouseover + mouseout 합친 형태
-// $('.div-hover').hover(
-//   function () {
-//     $(this).addClass('hover');
-//   },
-//   function () {
-//     $(this).removeClass('hover');
-//   }
-// );
+$('.div-hover')
+    .hover
+    // function () {
+    //     $(this).addClass('hover');
+    // }
+    // function () {
+    //     $(this).removeClass('hover');
+    // }
+    ();
 
 $('.div-hover').hover(function () {
     $(this).toggleClass('hover');
@@ -88,17 +126,18 @@ $(window).on('scroll', function () {
 // 3. Key Event
 $('.input-key').on('keydown', function (e) {
     // e: 이벤트 객체
+    // - 이벤트 관련 정보를 담고 있는 객체.
     console.log(e);
     console.log(e.code); // 눌려진 키의 고유 코드
     console.log(e.key); // input에 입력된 값
 
-    if (e.code === 'ArrowUp') {
-        console.log('⬆');
-    } else if (e.code === 'ArrowDown') {
-        console.log('⬇');
-    } else {
-        console.log('others');
-    }
+    // if (e.code === 'ArrowUp') {
+    //     console.log('⬆');
+    // } else if (e.code === 'ArrowDown') {
+    //     console.log('⬇');
+    // } else {
+    //     console.log('others');
+    // }
 });
 
 // 4. Form Event
@@ -132,7 +171,7 @@ $('a#inactive').on('click', function (e) {
 });
 
 // this
-// 그 함수가 속해 있던 객체를 참조
+// 실행된 함수가 속해 있던 객체를 참조
 // - 뭔가를 클릭할 때 불러오는 함수 (콜백함수)에서 this는 그 "뭔가"를 의미
 const btns = document.querySelectorAll('.btn');
 const spans = document.querySelectorAll('.span');
@@ -146,11 +185,16 @@ function setBgColor2(elem, color) {
 }
 
 for (let btn of btns) {
-    //   btn.addEventListener('click', function () {
-    //     console.log(this);
-    //     this.style.backgroundColor = 'royalblue';
-    //   });
-    //   btn.addEventListener('click', setBgColor);
+    // 1. 익명 함수로 이벤트 핸들러 정의
+    btn.addEventListener('click', function () {
+        console.log(this); // 클릭된 버튼을 말함.
+        this.style.backgroundColor = 'royalblue';
+    });
+    // 2. 함수 참조를 통한 이벤트 핸들러 정의
+    // - setBgColor 함수가 호출될 때, 이벤트가 발생한 DOm 요소가 'this'
+    btn.addEventListener('click', setBgColor);
+
+    // 3. 익명 함수에서 또 다른 함수 호출
     btn.addEventListener('click', function () {
         setBgColor2(this, 'purple');
     });
