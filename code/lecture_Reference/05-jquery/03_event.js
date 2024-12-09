@@ -6,9 +6,17 @@ console.log($(document)); // jquery
  *
  * $(선택자).이벤트메소드(핸들러);
  *
- * 선택자 : 이벤트 바인딩할 대상 요소 선택
+ * 선택자 : 이벤트 바인딩(연결)할 대상 요소 선택
  * 이벤트메소드 : 실행될 이벤트 종류를 지정
  * 핸들러 : 이벤트가 발생했을 때 실행될 함수
+ *
+ * - 이벤트를 지정된 선택자에 직접 바인딩.
+ * - 간편하고 직관적.
+ *
+ * *단점
+ * - 동적 요소에 대한 이벤트 바인딩이 불가능!
+ * - ex) 페이지 로드 후, 동적으로 버튼이 추가 되었을 때,
+ *       추가 된 버튼에는 이벤트가 안먹힘.
  */
 
 /**
@@ -21,6 +29,8 @@ console.log($(document)); // jquery
  * 핸들러 :     "
  *
  * - 하나의 메소드로 모든 이벤트를 처리할 수 있다.
+ * - 더 강력한 이벤트 바인딩 메소드.
+ * - 동적으로 생성된 요소에도 이벤트 바인딩을 할 수 있음.
  */
 
 // #1. Load Event
@@ -48,6 +58,7 @@ $(function () {
 
 // #2. Mouse Event
 // click in jquery
+//  - 기본 버전
 $('.p-msg').click(function () {
     $('.p-msg').css('color', 'red');
 });
@@ -63,6 +74,7 @@ $('.num').click(function () {
 // - 이벤트가 발생한 DOM 요소를 가르킴.
 // - jQuery 메소드를 사용하려면 $(this)로 변환해야 함.
 
+// - .on 버전
 // $('.num').on('click', function () {
 //   $(this).css('color', 'blue');
 // });
@@ -76,6 +88,7 @@ for (let num of nums) {
         console.log(this); // 자기 자신 = 현재 클릭된 요소
         this.style.color = 'blue';
     });
+    // (참고) + event.target 버전.
 }
 
 // mouseover(): 요소에 마우스를 올렸을 때

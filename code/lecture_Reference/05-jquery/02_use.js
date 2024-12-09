@@ -119,7 +119,11 @@ function beforeJS() {
     const li = document.createElement('li'); // <li></li>
     // 3. li 태그의 텍스트로 'green 클래스를 갖는 요소의 이전 형제 요소로 추가(js)' 추가
     li.innerText = '이전 형제요소로 추가(js)';
-    // 4. green 클래스를 갖는 요소의 "바로 이전 형제 요소"로 li 요소 추가
+
+    // 4. li 요소의 color 색깔을 blue 변경
+    // li.setAttribute('style', 'color: blue;');
+    // li.style.color = 'blue';
+    // 5. green 클래스를 갖는 요소의 "바로 이전 형제 요소"로 li 요소 추가
     // 힌트: https://developer.mozilla.org/en-US/docs/Web/API/Element/before
     green.before(li);
 }
