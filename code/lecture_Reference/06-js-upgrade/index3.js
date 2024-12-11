@@ -70,6 +70,9 @@ class Apartment extends House {
 
     // ** 규칙
     // - 메서드 이름, 매개변수 리스트가 부모 클래스와 "동일" 해야함.
+    // (참고)
+    // 부모 매개변수 리스트를 지워도 출력이 잘 된다면?
+    // JS 특성 - 동적 언어 이므로, 매개변수를 강제하지 않음.
 
     getWindow() {
         return `${this.name} 아파트의 ${this.window} 개의 창문은 
