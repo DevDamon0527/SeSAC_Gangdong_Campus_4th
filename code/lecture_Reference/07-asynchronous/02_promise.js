@@ -1,4 +1,5 @@
-// 비동기처리의 2번째 방법: Promise (프로미스) 객체
+//  비동기처리 방법 v.2
+// : Promise (프로미스) 객체
 // - 비동기처리하기 위한 첫번째 방법이 콜백함수인데, 콜백 지옥이라는 치명적인 단점이 있음
 //      이 단점을 해결하기 위해 es6(ECMAScript6)부터 등장한 문법 (2015년)
 // - 미래에 실패/성공에 대한 결과값을 "약속"한다는 의미
@@ -25,7 +26,7 @@
 // }
 
 // 2. promise를 소비하는 코드 "소비 코드(Consuming code)"
-// promise1(5 < 3)
+// promise1(5 > 3)
 //     .then(function (result) {
 //         console.log(result);
 //     })
@@ -44,53 +45,47 @@
 // 소비 코드는 비동기 작업의 결과를 처리
 // 제작 코드(promise1)는 다양한 조건과 환경에서 호출될 수 있음.
 // ##########################################################
-// index.js에서 콜백함수를 사용해 작성한 코드를 promise를 이용해 바꿔보자!
-// let product;
-// let price;
+// Q) 01_callback.js에서 콜백함수를 사용해 작성한 코드를 promise를 이용해 바꿔보자!
+let product;
+let price;
 
-// function goMart() {
-//     console.log('마트에 가서 어떤 음료를 살지 고민한다..');
-// }
+function goMart() {
+    console.log('마트에 가서 어떤 음료를 살지 고민한다..');
+}
 
-// function pickDrink() {
-//     return new Promise(function (resolve, reject) {
-//         setTimeout(function () {
-//             console.log('고민 끝');
-//             product = '제로 콜라';
-//             price = 6000;
-//             // resolve();
+function pickDrink() {
+    return new Promise(function (resolve, reject) {
+        setTimeout(function () {
+            console.log('고민 끝');
+            product = '제로 콜라';
+            price = 6000;
+            // resolve();
 
-//             if (price <= 3000) {
-//                 resolve();
-//             } else {
-//                 reject();
-//             }
-//         }, 3000);
-//     });
-// }
-// // reject() 반환 -> catch문 실행
-// // resolve() 반환 -> then문 실행
-// function pay() {
-//     console.log(`상품명: ${product} // 가격: ${price}`);
-// }
+            if (price <= 3000) {
+                resolve();
+            } else {
+                reject();
+            }
+        }, 3000);
+    });
+}
+// reject() 반환 -> catch문 실행
+// resolve() 반환 -> then문 실행
+function pay() {
+    console.log(`상품명: ${product} // 가격: ${price}`);
+}
 
-// function nopay() {
-//     console.log('금액 부족ㅜㅜ');
-// }
+function nopay() {
+    console.log('금액 부족ㅜㅜ');
+}
 
-// goMart();
-// pickDrink().then(pay).catch(nopay);
+goMart();
+pickDrink().then(pay).catch(nopay);
 // (참고)
 // catch에 nopay 함수 참조를 넘겨주면, catch는 해당 참조를
 // 콜백 함수로 실행 한다.
 // 중요한 점 : catch가 nopay를 호출한다는 점.
 // 즉, catch()가 nopay()를 실행하는 것이고, 호출되서 사용.
-
-// pickDrink().then(function (result) {
-//     pay(result);
-// }).catch(function error) {
-// console.log("금액 부족");
-// };
 
 // ##########################################################
 // 프로미스 체이닝 (Promise Chaining)

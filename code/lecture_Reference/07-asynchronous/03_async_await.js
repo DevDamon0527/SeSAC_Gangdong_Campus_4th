@@ -1,4 +1,5 @@
-// 비동기처리의 3번째 방법: async/await
+//  비동기처리 방법 v.3
+// : async/await
 
 // async 키워드: 함수 앞에 작성
 // => async를 붙이는 순간 해당 함수는 프로미스가 아닌 값을 반환하더라도 프로미스로 감싸서 반환
@@ -29,7 +30,7 @@
 // }
 
 // console.log('f1() >> ', f1()); // Promise { 1 }
-// console.log('f2() >> ', f2()); // Promise { <pending> }
+// console.log('f2() >> ', f2()); // Promise { <pending> } - 비동기 작업이 아직 완료되지 않은 상태
 
 // f1().then(function (result) {
 //     console.log(result);
