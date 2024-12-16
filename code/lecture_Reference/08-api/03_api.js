@@ -33,6 +33,8 @@ function fetchPosts() {
 function deletePost(id) {
     posts = posts.filter((post) => post.id !== id);
     // 매개변수로 전달받은 id와 같지 않은 게시글만 배열에 남김.
+    console.log(posts);
+
     displayPosts();
 }
 
@@ -65,6 +67,8 @@ function saveEditPost(id) {
         posts[postIndex].body = editedBody;
         displayPosts();
     }
+
+    console.log(posts);
 }
 
 // "Load Posts" 버튼에 이벤트 리스너 추가
