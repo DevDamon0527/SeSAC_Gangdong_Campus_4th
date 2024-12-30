@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Label 중앙 정렬</title>
+        <style>
+            body {
+                display: flex;
+                /* justify-content: center; 수평 중앙 정렬 */
+                /* align-items: center; 수직 중앙 정렬 */
+                /* height: 100vh; 화면 전체 높이 */
+                margin: 0;
+            }
+
+            .container {
+                position: relative;
+                width: 300px; /* div의 넓이 */
+                height: 50px; /* div의 높이 */
+                border: 1px solid #ccc;
+                display: flex;
+                justify-content: center; /* label을 수평 중앙 정렬 */
+                align-items: center; /* label을 수직 중앙 정렬 */
+            }
+
+            .checkbox {
+                position: absolute;
+                left: 10px; /* 왼쪽으로 일정 간격 */
+                top: 50%; /* 수직 정렬을 위해 상단에서 50% 위치 */
+                transform: translateY(-50%); /* 정확히 중앙으로 맞추기 */
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <input type="checkbox" class="checkbox" />
+            <div>중앙 텍스트</div>
+        </div>
+    </body>
+</html>
