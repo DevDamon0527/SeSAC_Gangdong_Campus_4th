@@ -1,68 +1,69 @@
-// export default는 따로 빼둬도 되고, 함수/클래스형 앞에 둬도 됨
-// 함수형
-// 직관적으로 함수 이름만 만들고, 보여줄 html 요소 return
-// + 화살표 함수(함수표현식)로 작성해놨지만 함수선언문으로 작성해도 무방함
+// 함수형 컴포넌트
+// - 간단한 함수 형태로 컴포넌트 정의.
+// - 간단한 문법, React Hooks 등 더 강력한 기능을 제공하기 때문에
+// - 함수형 컴포넌트를 사용하는 것이 권장됨.
+
 import PropTypes from 'prop-types';
 
-const FunctionComponent = (props) => {
-    // # Defalut props - 기본값 설정
-    // ({ name = '야호' , age })
+// 1) 함수 선언문 방식
+// function FunctionComponent() {
+//     return <h1>여기는 Function Component</h1>;
+// }
 
-    console.log(props); // { name : 'XXX' }
+// 2) 화살표 함수 방식
+const FunctionComponent = ({ name = 'Sally', age = 24 }) => {
+    // #1. 변수 선언
+    const student = '춘향';
+    // #2-2. 구조 분해 할당 (최신 방식)
     // const { name, age } = props;
-    const teacher = 'Damon';
+    // (참고) 매개변수에 직접 넣어도 됨!
+    // ({ name, age })
 
+    // #3. defaultProps 매개변수 문법 활용.
+    // ({ name = 'Sally', age = 24 })
     return (
-        <div>
-            <h1>Hi~ {teacher}!</h1>
-            <h2>여기는 Funtional Component</h2>
-            {/* props 사용할 때 */}
+        <>
+            <h1>여기는 Function Component</h1>
+            <h2>Hello, {student} </h2>
+            {/* #2. Props 사용 */}
+            {/* - 함수의 매개변수로 props를 받아 사용. */}
+            {/* - props.xxx 형태로 출력 */}
             <p>
-                {/* #1. 구조 분해 할당 안하고 전체 props로 넘겨 줄 때 */}
-                새로운 컴포넌트의 이름은 <b>{props.name}</b>
-                {/* #2. 구조 분해 할당으로 가져올 때 (현대적 방식) */}
-                {/* 새로운 컴포넌트의 이름은 <b>{name}</b> */}
+                {/* #2-1. 전체 Props로 넘겨줄 때 (구조분해할당 x) */}
+                {/* 새로운 리더의 이름은 <b>{props.name}</b>
                 <br />
-                나이는 <b>{props.age}</b>
-                {/* 나이는 <b>{age}</b> */}
+                나이는 <b>{props.age}</b> */}
+                {/* #2-2. 개별적으로 가져올 때 (구조분해할당 o) */}
+                새로운 리더의 이름은 <b>{name}</b>
+                <br />
+                나이는 <b>{age}</b>
             </p>
-            {/* <p>새로운 컴포넌트의 이름은 <b>{name}</b></p> */}
-        </div>
+        </>
     );
 };
 
-// defaultProps: 부모 컴포넌트에서 props 미전달시 기본 값을 보여줄 props 설정
+// #3. defaultProps 설정
+// - 클래스 외부에서 설정
 // FunctionComponent.defaultProps = {
-//     name : '야호'
-// }
+//     name: 'Sally',
+//     age: 24,
+// };
 
-// propTypes: 컴포넌트의 필수 props를 지정 or props 타입을 지정할 때 사용
-// TypeScript가 아닌 Javascript의 "유연한 특성" 때문에 문제가 생길 수 있음
-// -> 이를 해결하기 위해 권장
-// #1. 패키지 설치
-// - npm i prop-types.
-
-// PropTypes 설정
-// default도 없어야 isRequired 동작함
+// #4. propTypes 설정
+// - 클래스 외부에서 설정
 FunctionComponent.propTypes = {
-    // 프로퍼티의 자료형을 객체 형태로 지정하여 ClassComponent.propTypes에 저장
-    // name: PropTypes.string.isRequired, // "string" 타입이자 "필수값"으로지정
-    // prop이 반드시 제공되어야 함을 의미
-    age: PropTypes.number, // "number" 타입 (필수 아님)
+    name: PropTypes.string,
+    age: PropTypes.number,
 };
+// (!) defaultProps와 충돌
+// -> React 18 이후 부터 함수형 컴포넌트에서 defaultProps 지원을 중단할 예정.
+// -> 매개변수 문법 활용 방법이 있기 때문!
 
-// (참고) number, bool, array, object 등등
+// (!) 기본 매개변수 문법 사용 시 propTypes에서 isRequired 제거
+// -> 기본 매개변수를 사용하면 propTypes에서 isRequired를 제거하는 것이 일반적!
+// -> 기본 값으로 설정되어 있기 때문에 undefined가 될 가능성이 없으므로 isRequired가 불필요!
 
 export default FunctionComponent;
-
-// props 사용 방법.
-
-// 부모가 자식한테 줄거임.
-
-// 1. 부모 쪽에 <Fution 작명={줄내용}/>
-
-// 2. 자식 쪽에 Fution(props){
-//   <h1>props.작명</h1>
 
 // 리액트 18부터, React.StrictMode가 기본적으로 활성화됩니다.
 // 이는 개발 모드에서 컴포넌트의 렌더링과 라이프사이클 메서드가 두 번 호출되도록 하여,

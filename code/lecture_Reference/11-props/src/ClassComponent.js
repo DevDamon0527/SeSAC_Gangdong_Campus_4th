@@ -1,55 +1,112 @@
-// render() 함수 사용 리턴에 실제로 보여주고 싶은 html 요소 작성
+// 클래스형 컴포넌트 최신 버전 (React 16.3 이후)
+
+// #8. PropTypes 가져오기
 import PropTypes from 'prop-types';
-import React from 'react';
-// 여기서 React는 Component를 import하기 위해 필요
-// 상속받기 때문!
 
-// ** 이렇게도 가능.
-// import { Component } from 'react';
+// #1. React.Component 상속
+// 1) React.Component 방식
+// import React from 'react';
+// ㄴ React 라이브러리 가져오기.
+// ㄴ (참고) React => JSX 사용하기 위해 가져옴
 
-// Components class 상속,  React.Component 상속
-class ClassComponent extends React.Component {
-    // class ClassComponent extends Component {}
-    // 클래스 인스턴스 속성, 키워드 없이 정의!
-    // 클래스 메서드 내 어디서든 this.키워드로 접근할 수 있다.
+// 2) { Component } 방식 // 더 많이 사용
+import React, { Component } from 'react';
+// ㄴ React 라이브러리에서 Component 클래스 가져오기.
+/**
+ * React.Component 란?
+ * - React 라이브러리에서 제공하는 클래스.
+ * - 모든 React 클래스형 컴포넌트의 기본 부모 클래스이다.
+ * - 이 부모 클래스가 React 컴포넌트로서 동작하는 데 필요한 기능과 메서드들을 제공함.
+ * (참고) - render 메서드 / setState 메서드 / 생명주기 메서드 등등..
+ */
+// 1)
+// class ClassComponent extends React.Component {}
+
+// 2)
+class ClassComponent extends Component {
+    // #2. state 필드 선언 (초기값 설정)
+    /**
+     * (참고) "state 필드 선언한다!"
+     * => 클래스 내부에서 "state"에 초기값을 설정한다는 의미.
+     *
+     * 필드란?
+     * - 클래스 내부에 정의된 "속성"을 의미.
+     * - 즉, 클래스의 인스턴스가 만들어질 때 자동으로 초기화되는 변수라고 생각.
+     */
     student = '홍길동';
-    // 클래스형 컴포넌트 render 함수 필수!
+    // 클래스 내부에서 선언한 속성은 this.속성명 으로 접근 가능.
+
+    // #7-2.  Default Props (props 기본값 설정)
+    // - 필드 형태로 설정.
+    // - React 16.3 이후 버전.
+    // (참고) static 키워드란?
+    // - 클래스 내부에서 정적(static) 속성이나 메서드를 정의할 때 사용하는 키워드.
+    static defaultProps = {
+        place: '강동캠퍼스',
+    };
+
+    // #8-2. PropTypes
+    // - 필드 형태로 설정
+    // static propTypes = {
+    //     place: PropTypes.string,
+    //     // "필수" 설정
+    //     // number: PropTypes.number.isRequired,
+    // };
     render() {
-        const teacher = 'Damon'; // render 메서드 내부의 지역변수
-        // const { name } = this.props;
-        console.log('props: ', this.props);
+        // #3. render 메서드 정의
+        // 클래스형 컴포넌트는 render 메서드 필수!
+        const leader = 'Damon'; // render 메서드 내부의 지역변수);
+        // console.log('props: ', this.props);
+
+        // #6. Props 사용 2 (구조 분해 할당)
+        const { place } = this.props;
 
         return (
+            // return에 실제로 보여주고 싶은 html 요소 작성
             <>
-                <h1>Hello, {this.student}</h1>
-                <h1>Hi, {teacher}</h1>
-                <p>여기는 Class Component!</p>
-                {/* props 사용할 때 */}
-                <p>
-                    이름은 <b>{this.props.name}</b>
-                </p>
-                {/* <p>이름은 <b>{name}</b></p> */}
+                {/* #4. this로 필드(속성) 참조  */}
+                {/* (참고) 클래스 속성에 접근할 때는 반드시 this.속성명 형식으로! */}
+                {/* (참고) 클래스 인스턴스의 고유 속성임을 나타내기 위함. */}
+                <h1>여기는 Class Component</h1>
+                <h2>Hello, {this.student}</h2>
+                <h3>My name is {leader}</h3>
+
+                {/* #5. Props 사용. */}
+                {/* React가 Props 객체를 컴포넌트의 인스턴스 속성으로 전달하기 때문에 this 사용 */}
+                {/* <div>Info : {this.props.place}</div> */}
+
+                {/* #6. Props 사용 2 */}
+                <div>Info : {place}</div>
             </>
         );
     }
-
-    static defaultProps = {
-        name: '기본 이름',
-    };
-
-    static propTypes = {
-        name: PropTypes.string,
-    };
 }
 
+// #7. Default Props (props 기본값 설정)
+// : 부모 컴포넌트에서 props 미전달시 기본 값으로 보여줄 props 설정
+// - 클래스 외부에서 설정
+// - 초기부터 사용된 전통 방식.
 // ClassComponent.defaultProps = {
-//   name: '기본 이름',
+//     place: '강동캠퍼스',
 // };
+// (참고) defaultProps 수정 시 재렌더링이 안되는 이유?
+// - 컴포넌트가 처음 렌더링될 때 props가 전달되지 않은 경우에만 기본값을 제공.
+// - 즉, 이미 렌더링된 컴포넌트는 새로운 defaultProps 값을 자동으로 반영하지 않음.
 
-// default도 없어야 isRequired 동작함
+// #8. PropTypes
+// - Props의 타입을 검사하기 위한 도구.
+// - 클래스 외부에서 설정
+
+// (참고) why?
+// - 올바른 타입의 props가 전달되도록 도와줌.
+// - npm list prop-types
+// -> 패키지 확인.
+// -> 없으면 설치 npm i prop-types
+
 ClassComponent.propTypes = {
-    name: PropTypes.string,
-    //   name: PropTypes.string.isRequired,
+    place: PropTypes.string,
+    // "필수" 설정
+    // number: PropTypes.number.isRequired,
 };
 
 export default ClassComponent;
