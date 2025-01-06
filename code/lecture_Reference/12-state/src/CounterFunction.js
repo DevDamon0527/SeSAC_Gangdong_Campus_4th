@@ -3,6 +3,13 @@ import React, { useState } from 'react';
 // useState Hook 사용.
 
 export const CounterFunction = (props) => {
+    /**
+     * const [a, b] = useState(""); 형태
+     * a : state에 저장할 자료.
+     * b : state 변경을 도와주는 함수
+     * useState('') : 상태 초기값, (숫자, 문자, 배열 등 값의 형태는 자유로움)
+     */
+
     // number : 상태 값
     // setNumber : 상태를 변경하는 함수
     const [number, setNumber] = useState(0); // (초기값) = 0
