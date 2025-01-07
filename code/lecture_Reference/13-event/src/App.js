@@ -1,16 +1,19 @@
 import './App.css';
 import ClassComponent from './ClassComponent';
 import { FuncComponent } from './FuncComponent';
+import Prac from './Prac';
 import SyntheticEvent from './SyntheticEvent';
 
 function App() {
     return (
         <div className="App">
-            <SyntheticEvent></SyntheticEvent>
+            {/* <SyntheticEvent></SyntheticEvent> */}
             <hr />
-            <FuncComponent></FuncComponent>
+            {/* <FuncComponent></FuncComponent> */}
             <hr />
-            <ClassComponent></ClassComponent>
+            {/* <ClassComponent></ClassComponent> */}
+            <hr />
+            <Prac></Prac>
         </div>
     );
 }
