@@ -96,7 +96,7 @@ export default function Alphabet() {
     const handleDoubleClick = (e) => {
         // (참고) 이벤트 핸들러가 ol 요소에 설정되어 있기 때문에,
         // - 이벤트 위임을 통해 이벤트가 발생한 실제 요소가 무엇인지 확인하고,
-        //   li 태그인 경우메나 삭제 기능을 실행토록 하기 위함.
+        //   li 태그인 경우에만 삭제 기능을 실행토록 하기 위함.
 
         // 이벤트가 발생한 요소가 li 태그인지 확인.
         if (e.target.tagName === 'LI') {
