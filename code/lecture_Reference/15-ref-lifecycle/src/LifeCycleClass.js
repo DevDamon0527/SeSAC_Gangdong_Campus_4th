@@ -26,7 +26,8 @@ export default class LifeCycleClass extends Component {
                     <LifeCycleClassChild number={this.state.number} />
                 )}
 
-                {/* 단축평가 test 
+                {/* 
+                    단축평가 test 
                     true && anything // anything // 논리곱
                     false && anything // false
                     true || anything // true     // 논리합

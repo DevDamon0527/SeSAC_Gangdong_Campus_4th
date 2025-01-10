@@ -14,7 +14,7 @@ export default function LifeCycleFunc() {
         setVisible(!visible); // 토글 효과
     };
     return (
-        <div style={{ background: 'green' }}>
+        <div style={{ background: 'skyblue' }}>
             <button onClick={changeNumber}>Plus</button>
             <button onClick={changeVisible}>On / Off</button>
             {/* 자식 컴포넌트 다루기 */}

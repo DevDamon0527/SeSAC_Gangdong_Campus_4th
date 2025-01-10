@@ -50,6 +50,7 @@ const image = require.context('./assets', false, /\.(png|jpe?g|svg)$/);
  */
 console.log('image >>> ', image);
 console.log('모든 파일 경로 배열로 반환 >>> ', image.keys());
+console.log('모든 파일 경로 배열로 반환 >>> ', image.keys()[0]);
 
 export default function Result({ data }) {
     const { fruit, background, color, content } = data;
@@ -67,6 +68,7 @@ export default function Result({ data }) {
             /> */}
             {/* #3. 동적 require.context() */}
             <img src={image(`./${fruit}.png`)} width={100} height={100}></img>
+            {/* <img src={image(image.keys()[0])} width={100} height={100}></img> */}
             {/* 리액트에선 기본적으로 px 단위로 처리함. */}
             {/* text */}
             <div style={{ backgroundColor: background, color: color }}>
