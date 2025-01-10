@@ -1,6 +1,7 @@
 import './App.css';
 import LifeCycleClass from './LifeCycleClass';
 import LifeCycleFunc from './LifeCycleFunc';
+import Prac from './Prac';
 import RefSample1 from './RefSample1';
 import RefSample2 from './RefSample2';
 import RefSample3 from './RefSample3';
@@ -20,6 +21,8 @@ function App() {
             {/* <LifeCycleClass></LifeCycleClass> */}
             <hr />
             <LifeCycleFunc></LifeCycleFunc>
+            <hr />
+            <Prac></Prac>
         </div>
     );
 }
