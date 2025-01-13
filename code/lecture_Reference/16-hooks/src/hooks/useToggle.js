@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 // 토글 상태를 관리하고 전환하는 기능 구현.
 
 // [훅의 목적 정의] -> [기능 설계] -> [구현]
-//
 
 /**
  * Custom Hook 특징
