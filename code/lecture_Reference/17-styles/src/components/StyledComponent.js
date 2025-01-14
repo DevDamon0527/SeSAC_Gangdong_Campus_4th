@@ -13,9 +13,10 @@ import styled from 'styled-components';
  * - JS 파일 안에서 CSS를 정의하여 스타일과 컴포넌트를 하나의 단위로 관리 가능!
  *
  * [단점]
- * -
+ * - 런타임 성능 이슈
+ *   ㄴ 스타일이 런타임에 적용!, 큰 프로젝트에서는 문제가 발생할 수 있음.
  */
-// 1) 스타일 정의 (HTML 태그 + 백틱(`))
+// 1) 스타일 정의 (HTML 태그 + 백틱(`) 형식식)
 const StyledContainer = styled.div`
     display: flex;
 `;
