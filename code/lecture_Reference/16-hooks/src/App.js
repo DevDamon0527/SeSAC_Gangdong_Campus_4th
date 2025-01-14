@@ -1,45 +1,29 @@
-import React, { createContext, useContext, useState } from 'react';
+import './App.css';
+import Faq from './components/Faq';
+import Form from './components/react-hook-form/Form';
+import ThemeMiddle from './components/ThemeMiddle';
+import { ThemeProvider } from './components/ThemeProvider';
+import UseCallbackEx from './components/UseCallbackEx';
+import UseCallbackEx2 from './components/UseCallbackEx2';
+import UseMemoEx from './components/UseMemoEx';
+import UseReducerEx from './components/UseReducerEx';
+import useTitle from './hooks/useTitle';
 
-// 1. UserContext 생성
-const UserContext = createContext();
-
-const UserProvider = ({ children }) => {
-    const [name, setName] = useState('');
-
+function App() {
+    useTitle('React Hooks 학습중!');
     return (
-        <UserContext.Provider value={{ name, setName }}>
-            {children}
-        </UserContext.Provider>
+        <div className="App">
+            {/* <UseMemoEx></UseMemoEx> */}
+            {/* <UseCallbackEx></UseCallbackEx> */}
+            {/* <UseCallbackEx2 postId={9}></UseCallbackEx2> */}
+            {/* <UseReducerEx></UseReducerEx> */}
+            {/* <ThemeProvider>
+                <ThemeMiddle></ThemeMiddle>
+            </ThemeProvider> */}
+            {/* <Faq></Faq> */}
+            {/* <Form></Form> */}
+        </div>
     );
-};
-
-const DisplayName = () => {
-    const { name } = useContext(UserContext);
-
-    return <h1>Hello, {name || 'Guest'}!</h1>;
-};
-
-const NameInput = () => {
-    const { setName } = useContext(UserContext);
-
-    return (
-        <input
-            type="text"
-            placeholder="Enter your name"
-            onChange={(e) => setName(e.target.value)}
-        />
-    );
-};
-
-const App = () => {
-    return (
-        <UserProvider>
-            <div style={{ textAlign: 'center', marginTop: '50px' }}>
-                <DisplayName />
-                <NameInput />
-            </div>
-        </UserProvider>
-    );
-};
+}
 
 export default App;
