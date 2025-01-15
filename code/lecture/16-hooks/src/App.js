@@ -1,5 +1,6 @@
 import './App.css';
 import Faq from './components/Faq';
+import Form from './components/react-hook-form/Form';
 import { ThemeMiddle } from './components/ThemeMiddle';
 import { ThemeProvider } from './components/ThemeProvider';
 import UseCallbackEx from './components/UseCallbackEx';
@@ -16,10 +17,11 @@ function App() {
             {/* <UseCallbackEx></UseCallbackEx> */}
             {/* <UseCallbackEx2 postId={9}></UseCallbackEx2> */}
             {/* <UseReducerEx></UseReducerEx> */}
-            <ThemeProvider>
+            {/* <ThemeProvider>
                 <ThemeMiddle></ThemeMiddle>
-            </ThemeProvider>
+            </ThemeProvider> */}
             {/* <Faq></Faq> */}
+            <Form></Form>
         </div>
     );
 }
