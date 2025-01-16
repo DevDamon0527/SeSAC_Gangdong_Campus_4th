@@ -2,8 +2,8 @@
 // - 액션 객체의 'type' 값을 상수 변수로 정의하는 것.
 // - 코드의 가독성을 높이고, 네임스페이스를 명확하게 구분하여 이름 충돌을 방지하기 위해서
 
-const PLUS = 'counter/PLUS'; // counter는 namespace 용 일뿐!
-const MINUS = 'counter/MINUS';
+export const PLUS = 'counter/PLUS'; // counter는 namespace 용 일뿐!
+export const MINUS = 'counter/MINUS';
 
 //
 /**

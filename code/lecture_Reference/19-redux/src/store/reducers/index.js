@@ -1,7 +1,25 @@
-// 리듀서 모듈을 한 곳에 모아 내보내는 파일
-// index.js
-// - 개별 액션 파일을 모두 가져와서 한 번에 내보내기(re-export)합니다.
-// - export *: 다른 파일에서 내보낸 모든 내용을 가져와 다시 내보냅니다.
+// 리듀서 모듈이 여러개 일 때, rootReducer 생성!
 
-// export * from './counterActions';
-// export * from './userActions';
+import { combineReducers } from 'redux';
+import counterReducer from './counterReducer';
+import isVisibleReducer from './isVisibleReducer';
+
+// #5. 통합 리듀서 생성!
+// [여러개의 리듀서]
+// - 여러 리듀서의 결합을 위해 combineReducers 메서드 사용
+//   ㄴ 여러 개의 리듀서를 하나로 결합
+const rootReducer = combineReducers({
+    counter: counterReducer, // counter 상태를 관리하는 리듀서
+    isVisible: isVisibleReducer, // isVisible 상태를 관리하는 리듀서
+});
+
+/*
+- 각 리듀서가 관리하는 상태가 "키"를 기준으로 분리됨.
+{
+    counter: {  // counterReducer가 관리하는 상태
+      count: 100,
+    },
+    isVisible: true,  // isVisibleReducer가 관리하는 상태
+  }
+*/
+export default rootReducer;

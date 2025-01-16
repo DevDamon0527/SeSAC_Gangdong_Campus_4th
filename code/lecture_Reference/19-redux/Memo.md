@@ -6,7 +6,13 @@
 
 # 3. UseRedux.js
 
-- store/ - index.js / counterReducer.js /
+- store/ counterReducer.js / counterActions.js / index.js
+- src/index.js --> Provider
+- UseRedux.js --> useSelector, useDispatch
+
+# 4. UseRedux2.js
+
+- isVisibleReducer.js / isVisibleActions.js / reducers/index.js / store/index.js
 
 ## 3. 리듀서와 액션을 통합하는 장점
 
@@ -33,3 +39,11 @@
 협업 시 역할 분담
 
 팀원이 액션과 리듀서를 각각 작업해야 한다면, 파일을 분리하는 것이 관리하기 쉽습니다.
+
+## npm 설치
+
+npm i redux react-redux @reduxjs/toolkit
+
+## Redux 확장프로그램
+
+npm i redux-devtools-extension

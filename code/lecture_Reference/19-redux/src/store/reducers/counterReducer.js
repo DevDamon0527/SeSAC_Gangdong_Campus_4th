@@ -1,8 +1,13 @@
-// ## 전통 redux 설정 방식
+// ** toolkit 사용하지 않은 버전. (전통 Redux 설정 방식)
+// 리듀서 작성
+// - 상태를 어떻게 관리할지 정의.
+
+// (!) 액션 타입 가져오기
+import { PLUS, MINUS } from '../actions/counterAcitons';
 
 // #1. state 초기값 정의
 const initialState = {
-    number: 100, // 초기 number 값 설정.
+    count: 100, // 초기 count 값 설정.
 };
 
 // #2. 리듀서 작성 (상태, 액션)

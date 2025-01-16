@@ -1,2 +1,14 @@
-// #. 스토어 설정!
-const store = createStore;
+import { createStore } from 'redux';
+import rootReducer from './reducers';
+
+// #5. 스토어 생성!
+// - createStore 사용.
+// - 리듀서와 미들웨어 결합하여 설정
+
+// [단일 리듀서]
+// const store = createStore(counterReducer);
+
+// #5-2 스토어 생성!
+const store = createStore(rootReducer);
+
+export default store;
