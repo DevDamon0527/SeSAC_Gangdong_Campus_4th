@@ -1,15 +1,3 @@
-<Link>:
-
-역할: 클릭 시 경로 이동을 돕는 네비게이션 컴포넌트.
-사용 위치: 네비게이션 메뉴, 버튼, 이미지 등.
-기능: URL 변경 후 해당 경로의 컴포넌트 렌더링.
-
-<Route>:
-
-역할: 경로와 컴포넌트 매핑.
-사용 위치: 라우팅 설정 시, 주로 최상위 컴포넌트에서 사용.
-기능: URL 경로에 맞는 컴포넌트 렌더링.
-
 **더 큰 차이점**
 < UI 구성에 대한 역할 차이 >
 
@@ -34,11 +22,12 @@
 useNavigate(): 코드에서 프로그래밍적으로 경로를 변경합니다. (프로그래밍적 경로 변경)
 
 **코드 연습 순서**
-#1. main > produce > Route 지정 후 - url로 바꿔서 접근해보기.
-#2. header 추가 + Link
+#0. App.js에서 routes연습.
+#1. main > product > Route 지정 후 - url로 바꿔서 접근해보기.
+#2. header 추가 + Link 설명
 #3. productList.js > productpage아래 ProductList 컴포넌트 추가. -> productList에 map 돌리면서 props 넘기기.
 #4. productItem.js 작성
-#5. app.js productDetailpage route 연결
-#6. productDetailPage.js 작성 - navigate 나중에.
+#5. app.js 에 productDetailpage route 연결
+#6. productDetailPage.js 작성 - // - useParams 설명 // useNavigate
 #7. 404.js
-#8. main -> dark Mode
+#8. main -> dark Mode // -useSearchParams 설명

@@ -1,5 +1,6 @@
 import React from 'react';
 import ProductItem from './ProductItem';
+// https://jsonplaceholder.typicode.com/comments
 export const productInfos = [
     {
         id: 1,
@@ -67,6 +68,7 @@ export default function ProductList() {
     console.log(productInfos);
 
     return (
+        // 아이템 목록
         <div>
             {productInfos.map((product) => (
                 <ProductItem key={product.id} product={product} />

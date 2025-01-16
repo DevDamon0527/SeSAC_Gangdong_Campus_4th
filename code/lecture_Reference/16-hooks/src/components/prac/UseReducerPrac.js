@@ -21,7 +21,7 @@ const reducer = (state, action) => {
     }
 };
 
-const UseReducerPrac = () => {
+const TodoApp = () => {
     const [todos, dispatch] = useReducer(reducer, []);
     const [input, setInput] = useState('');
 
@@ -78,4 +78,4 @@ const UseReducerPrac = () => {
     );
 };
 
-export default UseReducerPrac;
+export default TodoApp;
