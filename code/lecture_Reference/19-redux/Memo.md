@@ -6,7 +6,7 @@
 
 # 3. UseRedux.js
 
-- store/ - index.js
+- store/ - index.js / counterReducer.js /
 
 ## 3. 리듀서와 액션을 통합하는 장점
 
