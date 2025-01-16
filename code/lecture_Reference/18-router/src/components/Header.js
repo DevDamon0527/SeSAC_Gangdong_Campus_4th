@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function Header() {
     return (
-        <header>
+        <header style={{ border: '1px solid red' }}>
             <span>Router Tutorial</span>
             <ul>
                 <li>
