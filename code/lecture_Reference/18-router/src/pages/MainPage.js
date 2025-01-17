@@ -56,5 +56,5 @@ export default function MainPage() {
  * - URLSearchParams 객체에서 제공하는 메서드.
  *   ㄴ 객체 내부에서 수정.
  * - 기존의 쿼리 파라미터는 유지하면서 특정 파라미터만 수정
- * - 사용 후 setSearchParams 호출로 URL 업데이트트
+ * - 사용 후 setSearchParams 호출로 URL 업데이트
  */

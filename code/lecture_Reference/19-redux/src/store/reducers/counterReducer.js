@@ -14,6 +14,7 @@ const initialState = {
 const counterReducer = (state = initialState, action) => {
     // action 객체 : {type: 'XXX', payload: ? }
     switch (action.type) {
+        // 새로운 객체 반환 = 불변성 : 얕은 복사
         case PLUS:
             return { ...state, count: state.count + 1 };
         case MINUS:

@@ -14,24 +14,31 @@ const counterSlice = createSlice({
     initialState: { count: 100 },
     reducers: {
         plus: (state) => {
-            state.count += 1; // 직접 상태 변경 (immer 라이브러리가 내부적으로 사용됨)
+            state.count += 1; // 직접 상태 변경 (Redux Toolkit immer 라이브러리가 내부적으로 사용됨) - 참고(1)
         },
         minus: (state) => {
             state.count -= 1;
         },
+        amount: (state, action) => {
+            state.count += action.payload; // 액션의 payload 사용
+        },
     },
 });
+console.log(counterSlice);
 
-// (참고)
+// (참고 1)
 // Redux Toolkit은 immer 라이브러리를 사용하여 상태를 직접 변경하는 것처럼 보이지만,
 // 실제로는 불변성을 유지하면서 상태를 업데이트합니다.
 
-export const { plus, minus } = counterSlice.actions;
-// createSlice가 자동으로 생성한 액션 생성자를 추출하여 내보냅니다.
-// 이렇게 하면 컴포넌트에서 plus와 minus를 액션 생성자로 사용할 수 있습니다.
+export const { plus, minus, amount } = counterSlice.actions;
+// - createSlice가 reducers에서 정의한 함수 이름을 기반으로 "액션 생성 함수"를 자동으로 만들어줌.
+// 이렇게 하면 다른 컴포넌트에서 plus와 minus를 액션 생성자로 사용할 수 있습니다.
 
-export default counterSlice.reducer; // 리듀서 기본으로 내보내기.
-// (참고)
+// ex)  ({ type: "counter/PLUS" });
+// ex)  ({ type: "counter/MINUS" });
+
+export default counterSlice.reducer; // 리듀서 기본으로 내보내기. -> store 설정 시 사용.
+// (참고 2)
 // createSlice로 생성한 counterSlice 객체는 reducer, actions, 그리고 name 등을 포함합니다.
 // counterSlice.reducer는 createSlice에 의해 자동으로 생성된 리듀서 함수.
 // 상태 업데이트를 담당 함. 핵심 함수이기 때문에 default로 보내는 것

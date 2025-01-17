@@ -9,6 +9,7 @@ import rootReducer from './reducers';
 // const store = createStore(counterReducer);
 
 // #5-2 스토어 생성!
+// [여러개의 리듀서]
 const store = createStore(rootReducer);
 
 export default store;
