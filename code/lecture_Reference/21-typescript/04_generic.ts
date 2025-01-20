@@ -27,6 +27,7 @@ console.log(strArrLen(['1', '2', '3', '4'])); // 4
 
 // <T>를 이용해서 매개변수를 선언하는 공간을 하나 더 만듦.
 // -> type만 올 수 있음!
+
 function arrLen<T>(arr: T[]): number {
     return arr.length;
 }

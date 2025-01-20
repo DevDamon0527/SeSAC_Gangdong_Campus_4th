@@ -96,7 +96,7 @@ const sesac: Greet = {
 console.log(sesac.hi());
 console.log(sesac.bye(5));
 
-// #9. never
+// #9. never (= 의미론적.. 실행까진 막지 못함)
 // - 함수의 끝에 절대 도달하지 않는 경우.
 function goingOn(): never {
     while (true) {
@@ -106,8 +106,11 @@ function goingOn(): never {
 
 // #10. 오버라이딩 vs 오버로딩
 // ** 오버라이딩
-// 클래스에서 부모 클래스의 메서드를 자식 클래스에서 재정의하는 개념 (상속 개념)
-// 메서드의 이름과 매개변수 목록이 동일하며, 자식 클래스에서 새로운 구현을 제공하여 부모 클래스의 동작을 변경합니다.
+// 클래스에서 부모 클래스의 메서드를 자식 클래스에서 "재정의"하는 개념 (상속 개념)
+// 메서드의 이름과 "매개변수 목록이 동일"하며, 자식 클래스에서 새로운 구현을 제공하여 부모 클래스의 동작을 변경합니다.
+// (참고)
+// - 부모 클래스의 메서드를 재정의해야 할 때.
+// - 기존 기능을 변경하거나 확장할 필요가 있을 때.
 
 class Animal {
     speak(): void {
@@ -126,7 +129,8 @@ const myDog = new Dog();
 myDog.speak();
 
 // ** 오버로딩
-// 동일한 함수 이름을 사용하지만 서로 다른 매개변수 목록을 가지는 여러 함수 정의를 제공하는 것
+// 동일한 메서드 이름을 사용하지만 "서로 다른 매개변수 목록"을 가지는 여러 함수 정의를 제공하는 것
+// - 같은 기능을 여러 방법으로 수행해야 할 때
 // Ex1)
 function greet(person: string): string;
 function greet(person: string, age: number): string;
@@ -139,6 +143,9 @@ function greet(person: string, age?: number): string {
         return `Hello ${person}!`;
     }
 }
+
+console.log(greet('Alice')); // 출력: Hello Alice!
+console.log(greet('Bob', 30));
 
 // Ex2)
 function sum(a: string, b: string): string; // 선언부

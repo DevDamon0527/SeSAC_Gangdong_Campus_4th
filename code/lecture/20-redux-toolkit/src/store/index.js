@@ -2,6 +2,7 @@
 
 import { configureStore } from '@reduxjs/toolkit';
 import counterReducer from './counterSlice';
+import isVisibleReducer from './isVisibleSlice';
 
 // # configureStore
 // - store 생성
@@ -10,6 +11,7 @@ import counterReducer from './counterSlice';
 const store = configureStore({
     reducer: {
         counter: counterReducer, // "counter" 라는 상태를 counterReducer로 관리. // 변수명 마음대로
+        isVisible: isVisibleReducer,
     },
 });
 export default store;
