@@ -7,3 +7,9 @@ export interface ToDoItem {
     text: string; // 투두 내용
     completed: boolean; // 완료 여부
 }
+// 제네릭 타입을 사용하는 투두 아이템 타입
+export interface GToDoItem<T> {
+    id: number;
+    text: T; // 텍스트 타입을 제네릭으로 정의
+    completed: boolean;
+}
