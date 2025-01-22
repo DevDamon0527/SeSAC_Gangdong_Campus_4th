@@ -4,7 +4,7 @@
 
 2. 기존 프로젝트에 TS 추가
 
-    # npm install --save typescript @types/react @types/react-dom
+    # npm install typescript @types/react @types/react-dom @types/node
 
 3. tsconfig.json 파일 생성
 
